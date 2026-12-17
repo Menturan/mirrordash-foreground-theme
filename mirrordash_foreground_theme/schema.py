@@ -28,8 +28,8 @@ def build() -> dict:
         "properties": {
             "themes": {
                 "type": "array", "title": "Themes",
-                "description": "The first theme in the list whose days hold today is shown; move a row up to win where days overlap.",
-                "help": "Each row is one theme with its own days, shapes, colours and motion. Out of every theme's days nothing is drawn. "
+                "description": "The first theme whose days hold today is shown.",
+                "help": "Move a row up to win where days overlap.\n\nEach row is one theme with its own days, shapes, colours and motion. Out of every theme's days nothing is drawn. "
                         f"Standard days: {by_date}.",
                 "default": [{"theme": key, "enabled": True, "settings": {}} for key, theme in THEMES.items() if theme.days],
                 "items": {"type": "object", "title": "Theme", "properties": {
@@ -41,16 +41,19 @@ def build() -> dict:
                 }, "required": ["theme"]},
             },
             "people": {"type": "array", "title": "Birthdays", "default": [],
-                       "description": "Whose birthdays: confetti and their name on the day (the Birthday theme).",
+                       "description": "Whose birthdays the Birthday theme shows.",
+                       "help": "Confetti and their name on the day.",
                        "items": {"type": "object", "title": "Birthday", "properties": {
                            "name": {"type": "string", "title": "Name"},
                            "date": {"type": "string", "title": "Date", "description": "MM-DD (or YYYY-MM-DD)."}}}},
             "shower_every": {"type": "integer", "default": 1, "title": "Time between showers", "unit": "min",
-                             "description": "Showers: how often one comes by itself."},
+                             "description": "How often a shower comes by itself."},
             "shower_on_arrival": {"type": "boolean", "default": True, "title": "Move when someone comes",
-                                  "description": "Showers: one when the motion sensor sees someone at the mirror."},
+                                  "description": "A shower when the motion sensor sees someone.",
+                                  "help": "Showers: one when the motion sensor sees someone at the mirror."},
             "shower_on_wake": {"type": "boolean", "default": True, "title": "Move when the screen wakes",
-                               "description": "Showers: one when the screen turns on, this module's schedule begins or privacy mode ends."},
+                               "description": "A shower when the screen turns on.",
+                               "help": "Showers: one when the screen turns on, this module's schedule begins or privacy mode ends."},
         },
     }
 

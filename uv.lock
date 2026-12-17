@@ -79,7 +79,7 @@ wheels = [
 
 [[package]]
 name = "mirrordash-foreground-theme"
-version = "3.0.0"
+version = "3.0.1"
 source = { editable = "." }
 
 [package.dev-dependencies]

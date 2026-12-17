@@ -9,8 +9,8 @@
     "themes": {
       "type": "array",
       "title": "Themes",
-      "description": "The first theme in the list whose days hold today is shown; move a row up to win where days overlap.",
-      "help": "Each row is one theme with its own days, shapes, colours and motion. Out of every theme's days nothing is drawn. Standard days: Birthday (on the birthdays under birthdays), New Year (12-31 to 01-01), Easter (palm sunday to easter monday), Midsummer (midsummer eve to sunday), Halloween (10-25 to 10-31), Snow (12-01 to 01-06), Hearts (02-10 to 02-14), Spring petals (04-01 to 05-31), Autumn leaves (09-20 to 11-15).",
+      "description": "The first theme whose days hold today is shown.",
+      "help": "Move a row up to win where days overlap.\n\nEach row is one theme with its own days, shapes, colours and motion. Out of every theme's days nothing is drawn. Standard days: Birthday (on the birthdays under birthdays), New Year (12-31 to 01-01), Easter (palm sunday to easter monday), Midsummer (midsummer eve to sunday), Halloween (10-25 to 10-31), Snow (12-01 to 01-06), Hearts (02-10 to 02-14), Spring petals (04-01 to 05-31), Autumn leaves (09-20 to 11-15).",
       "default": [
         {
           "theme": "birthday",
@@ -114,7 +114,8 @@
       "type": "array",
       "title": "Birthdays",
       "default": [],
-      "description": "Whose birthdays: confetti and their name on the day (the Birthday theme).",
+      "description": "Whose birthdays the Birthday theme shows.",
+      "help": "Confetti and their name on the day.",
       "items": {
         "type": "object",
         "title": "Birthday",
@@ -136,19 +137,21 @@
       "default": 1,
       "title": "Time between showers",
       "unit": "min",
-      "description": "Showers: how often one comes by itself."
+      "description": "How often a shower comes by itself."
     },
     "shower_on_arrival": {
       "type": "boolean",
       "default": true,
       "title": "Move when someone comes",
-      "description": "Showers: one when the motion sensor sees someone at the mirror."
+      "description": "A shower when the motion sensor sees someone.",
+      "help": "Showers: one when the motion sensor sees someone at the mirror."
     },
     "shower_on_wake": {
       "type": "boolean",
       "default": true,
       "title": "Move when the screen wakes",
-      "description": "Showers: one when the screen turns on, this module's schedule begins or privacy mode ends."
+      "description": "A shower when the screen turns on.",
+      "help": "Showers: one when the screen turns on, this module's schedule begins or privacy mode ends."
     }
   }
 }

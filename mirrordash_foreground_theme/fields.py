@@ -17,9 +17,11 @@ def choice(title: str, options: dict, chosen: str, description: str = "", help: 
                     "enum_titles": [value[0] if isinstance(value, tuple) else value for value in options.values()]}
 
 
-def slider(title: str, smallest: int, largest: int, step: int, value: int, description: str, unit: str = "") -> dict:
-    field = {"type": "integer", "format": "slider", "title": title, "description": description, "default": value,
-             "minimum": smallest, "maximum": largest, "step": step}
+def slider(title: str, smallest: int, largest: int, step: int, value: int, description: str, unit: str = "", help: str = "") -> dict:
+    field = {"type": "integer", "format": "slider", "title": title, "description": description}
+    if help:
+        field["help"] = help
+    field |= {"default": value, "minimum": smallest, "maximum": largest, "step": step}
     return field | {"unit": unit} if unit else field
 
 
@@ -43,16 +45,18 @@ def theme_fields(key: str) -> dict:
                          "show_if": by_date}
     fields |= {
         "mode": choice("Movement", MODES, default(theme, "mode"),
-                       "How the shapes move: in showers, all the time, or not at all.",
-                       "Showers: half a minute that fades in and out, then nothing until the next one; best when the screen is "
+                       "How the shapes move.",
+                       "In showers, all the time, or not at all.\n\nShowers: half a minute that fades in and out, then nothing until the next one; best when the screen is "
                        "on for hours. All the time: moves while the screen is on; best when it only lights up when someone "
                        "comes. Still: never moves."),
         "variant": choice("Shapes", theme.variants, default(theme, "variant")),
         "palette": choice("Colours", theme.palettes, default(theme, "palette")),
         "motion": choice("Motion", {name: MOTIONS[name] for name in theme.motions}, default(theme, "motion"),
-                         "How the shapes move. Those marked heavy draw each shape on its own: best with Showers."),
+                         "How the shapes move.",
+                         "Those marked heavy draw each shape on its own: best with Showers."),
         "amount": slider("How many", 1, 10, 1, default(theme, "amount"),
-                         "Fewer are calmer; above 4 a second layer is drawn (with wind, never: the Pi's GPU memory)."),
+                         "Fewer are calmer.",
+                         help="Above 4 a second layer is drawn (with wind, never: the Pi's GPU memory)."),
         "size": slider("Size", 50, 200, 10, default(theme, "size"), "How large the shapes are.", "%"),
         "brightness": slider("Brightness", 10, 100, 5, default(theme, "brightness"), "How bright the shapes are.", "%"),
         "speed": slider("Speed", 25, 300, 25, default(theme, "speed"),
